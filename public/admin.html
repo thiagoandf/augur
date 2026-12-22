@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Augur · Settings</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Settings</h1>
+        <p class="tagline">Choose which provider and model write the summaries.</p>
+      </div>
+      <div class="controls">
+        <a class="settings-link" href="/">← Back to stories</a>
+        <button type="button" class="icon-button" data-theme-toggle></button>
+      </div>
+    </header>
+    <main class="settings">
+      <form id="settings-form" novalidate>
+        <div class="panel">
+          <span class="label">Summarize with</span>
+          <div class="segmented" role="radiogroup" aria-label="Provider">
+            <label><input type="radio" name="provider" value="anthropic" /> <span>Anthropic</span></label>
+            <label><input type="radio" name="provider" value="groq" /> <span>Groq</span></label>
+          </div>
+        </div>
+
+        <fieldset class="panel" data-provider="anthropic" hidden>
+          <legend>Anthropic</legend>
+          <label>API key <input type="password" name="anthropic-key" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" /></label>
+          <p class="key-status muted small"></p>
+          <label>Model
+            <span class="model-row">
+              <select name="anthropic-model"></select>
+              <button type="button" class="load-models quiet">Load models</button>
+            </span>
+          </label>
+          <input type="text" name="anthropic-model-custom" placeholder="Model ID, e.g. claude-haiku-5-5" spellcheck="false" hidden />
+          <div class="row"><button type="button" class="remove-key quiet">Remove saved key</button></div>
+        </fieldset>
+
+        <fieldset class="panel" data-provider="groq" hidden>
+          <legend>Groq</legend>
+          <label>API key <input type="password" name="groq-key" autocomplete="off" spellcheck="false" placeholder="gsk_…" /></label>
+          <p class="key-status muted small"></p>
+          <label>Model
+            <span class="model-row">
+              <select name="groq-model"></select>
+              <button type="button" class="load-models quiet">Load models</button>
+            </span>
+          </label>
+          <input type="text" name="groq-model-custom" placeholder="Model ID, e.g. openai/gpt-oss-20b" spellcheck="false" hidden />
+          <div class="two-col">
+            <label>Requests per minute <input type="number" name="groq-rpm" min="1" max="1000" required /></label>
+            <label>Max tokens per request <input type="number" name="groq-max-tokens" min="1500" max="200000" step="100" required /></label>
+          </div>
+          <p class="muted small" id="groq-limits"></p>
+          <p class="muted small">Requests go out one at a time and wait whenever Groq reports the per-minute token budget is used up. PDFs can't be read, so PDF stories are summarized from their comments.</p>
+          <div class="row"><button type="button" class="remove-key quiet">Remove saved key</button></div>
+        </fieldset>
+
+        <div class="row">
+          <button type="submit" class="primary">Save settings</button>
+          <p id="message" class="muted" role="status"></p>
+        </div>
+      </form>
+
+      <section class="panel">
+        <h2>Re-summarize</h2>
+        <p class="muted">Saved summaries are kept when you switch models. Clear them to rewrite the current stories with the selected model.</p>
+        <div class="row"><button type="button" id="clear-summaries" class="quiet">Clear and re-summarize</button></div>
+      </section>
+
+      <p class="muted small">Keys are saved in <code>data/settings.json</code> on this machine and never sent back to the browser. A saved key takes priority over the environment variable.</p>
+    </main>
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Augur · Hacker News, summarized</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Augur</h1>
+        <p class="tagline">Today's Hacker News front page, by upvotes, with a short summary of each story.</p>
+      </div>
+      <div class="controls">
+        <p id="status" class="muted">Loading…</p>
+        <button id="refresh" type="button" class="quiet">Refresh</button>
+        <a class="settings-link" href="/admin">Settings</a>
+        <button type="button" class="icon-button" data-theme-toggle></button>
+      </div>
+    </header>
+    <main>
+      <ol id="stories" class="stories"></ol>
+    </main>
+
+    <section id="thread" class="thread" role="dialog" aria-modal="true" aria-labelledby="thread-title" hidden>
+      <header class="thread-bar">
+        <button type="button" class="icon-button" id="thread-close" aria-label="Back to stories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <div class="thread-heading">
+          <h2 id="thread-title"></h2>
+          <p class="meta" id="thread-meta"></p>
+        </div>
+      </header>
+      <div class="thread-body" id="thread-body"></div>
+    </section>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
